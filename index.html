@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simeon Balfanz – Digital Portfolio</title>
+<meta name="description" content="Digital portfolio of Simeon Balfanz, mechatronics technician and Bachelor's student. Submitted for Career Planning &amp; Professional Writing, SeoulTech.">
+
+<!-- Privacy: keep this page out of search engines, caches and referrer logs -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<!-- No external requests except an optional privacy-friendly YouTube embed for the pitch video -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0e2240">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e2240'/%3E%3Cpath d='M7 22V10h7a4 4 0 0 1 0 8H7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='22' y='20' width='4' height='4' fill='%23c8102e'/%3E%3C/svg%3E">
+
+<style>
+  :root {
+    --ink: #0e2240;
+    --ink-soft: #3b4f6b;
+    --blue: #1f4e8c;
+    --red: #c8102e;
+    --paper: #f4f7fb;
+    --sheet: #ffffff;
+    --line: #b7c3d4;
+    --line-soft: #dbe3ee;
+    --display: Bahnschrift, "DIN Alternate", "DIN Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+    --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --maxw: 1080px;
+    --gutter: 20px;
+  }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: light; } }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.65 var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 20; }
+  .skip:focus { left: 8px; }
+
+  /* ---------- navigation ---------- */
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--ink); border-bottom: 3px solid var(--red); }
+  .nav .wrap { display: flex; align-items: center; gap: 24px; min-height: 52px; }
+  .nav .brand { font: 700 20px/1 var(--display); letter-spacing: .02em; color: #fff; text-decoration: none; white-space: nowrap; }
+  .nav nav { min-width: 0; margin-left: auto; }
+  .nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav li a { display: block; padding: 14px 12px; color: #d6e0ee; text-decoration: none; font-size: 15px; white-space: nowrap; }
+  .nav li a:hover { color: #fff; box-shadow: inset 0 -3px 0 var(--red); }
+  @media (max-width: 640px) { .nav .brand { display: none; } .nav nav { margin-left: 0; } }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+  .hero::before { /* drawing-sheet grid */
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(90deg, #000 30%, transparent 95%);
+    -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent 95%);
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
+  .hero h1 { font: 700 clamp(56px, 9.5vw, 116px)/.9 var(--display); letter-spacing: -.01em; margin: 0 0 22px; }
+  .hero h1 span { display: block; }
+  .hero h1 .last { color: #fff; margin-left: .55em; }  /* staggered like a stamped part number */
+  .hero .role { font: 500 clamp(20px, 2.6vw, 26px)/1.3 var(--display); color: #c9d6e8; margin: 0 0 10px; }
+  .hero .lede { max-width: 34em; color: #dbe5f2; margin: 0 0 32px; font-size: 18px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 13px 22px; font: 600 16px/1 var(--text); text-decoration: none; border: 2px solid #fff; color: #fff; border-radius: 2px; }
+  .btn:hover { background: #fff; color: var(--ink); }
+  .btn.primary { background: var(--red); border-color: var(--red); }
+  .btn.primary:hover { background: #fff; border-color: #fff; color: var(--red); }
+  .dl-wrap { margin-top: 18px !important; }
+  section .btn.primary:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .portrait { position: relative; isolation: isolate; justify-self: end; width: min(100%, 340px); margin-right: 22px; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; border: 1px solid rgba(255,255,255,.5); background: #28456f; }
+  .portrait::before { /* offset frame */
+    content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--red); z-index: -1;
+  }
+  .portrait .dim { /* dimension line along the left edge */
+    position: absolute; left: -26px; top: 0; bottom: 0; width: 12px;
+    border-top: 1px solid #9fb3d1; border-bottom: 1px solid #9fb3d1;
+  }
+  .portrait .dim::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; border-left: 1px solid #9fb3d1; }
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 44px; padding-top: 48px; padding-bottom: 64px; }
+    .portrait { justify-self: start; width: min(78%, 300px); margin-left: 26px; order: -1; }
+    .hero h1 .last { margin-left: .3em; }
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 84px 0; }
+  section:nth-of-type(even) { background: var(--sheet); border-block: 1px solid var(--line-soft); }
+  .sec-head { display: grid; grid-template-columns: 300px 1fr; gap: 40px; margin-bottom: 40px; align-items: start; }
+  .sec-head h2 { font: 700 clamp(34px, 5vw, 52px)/1 var(--display); margin: 0; letter-spacing: -.005em; }
+  .sec-head h2::after { content: ""; display: block; width: 56px; height: 5px; background: var(--red); margin-top: 16px; }
+  .sec-head p { margin: 4px 0 0; color: var(--ink-soft); max-width: 40em; }
+  @media (max-width: 820px) { .sec-head { grid-template-columns: 1fr; gap: 18px; } section { padding: 60px 0; } }
+
+  /* ---------- about ---------- */
+  .about { display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
+  .about .text { font-size: 20px; line-height: 1.7; max-width: 38em; }
+  .facts { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+  .facts li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+  .facts b { display: block; font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+  @media (max-width: 820px) { .about { grid-template-columns: 1fr; gap: 28px; } .about .text { font-size: 18px; } }
+
+  /* ---------- resume ---------- */
+  .cv-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 56px; }
+  .cv h3 { font: 700 26px/1.1 var(--display); margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  .cv-col > h3:not(:first-child) { margin-top: 48px; }
+  .entry { position: relative; padding: 0 0 26px 26px; border-left: 2px solid var(--line); margin-left: 4px; }
+  .entry:last-child { padding-bottom: 0; }
+  .entry::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; background: var(--sheet); border: 3px solid var(--red); }
+  .entry h4 { margin: 0; font: 700 19px/1.3 var(--text); }
+  .entry .where { margin: 2px 0 0; color: var(--ink-soft); font-size: 15.5px; }
+  .entry .when { margin: 2px 0 8px; font: 600 15px/1.4 var(--display); color: var(--blue); letter-spacing: .02em; }
+  .entry ul { margin: 6px 0 0; padding-left: 20px; }
+  .entry li { margin: 4px 0; font-size: 16px; line-height: 1.55; }
+  .skill-group { margin-bottom: 26px; }
+  .skill-group h4 { margin: 0 0 10px; font-size: 15px; color: var(--ink-soft); font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .tags li { padding: 4px 11px; border: 1px solid var(--blue); color: var(--ink); font-size: 14.5px; line-height: 1.5; border-radius: 2px; background: var(--paper); }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { padding: 7px 0; border-bottom: 1px solid var(--line-soft); font-size: 16px; }
+  @media (max-width: 900px) { .cv-grid { grid-template-columns: 1fr; gap: 44px; } }
+
+  /* ---------- showcase: every project has its own look ---------- */
+  #showcase { padding-bottom: 0; }
+  #showcase .sec-head { margin-bottom: 56px; }
+  .proj { padding: 76px 0; }
+  .proj h3 { font: 700 clamp(36px, 5.4vw, 64px)/1 var(--display); margin: 0 0 28px; letter-spacing: -.005em; }
+  .proj .meta { margin: 0 0 14px; font-size: 15.5px; }
+  .proj h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+  .proj p, .proj dd, .proj dl { margin: 0; }
+  .proj dl > div { margin-bottom: 22px; }
+  .proj dt { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .proj dd { font-size: 17.5px; line-height: 1.6; max-width: 36em; }
+  .proj svg { width: 100%; height: auto; display: block; }
+  .proj-grid { display: grid; gap: 56px; align-items: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .chips li { font-size: 14.5px; line-height: 1.5; }
+  @media (max-width: 860px) { .proj { padding: 56px 0; } .proj-grid { gap: 36px; grid-template-columns: 1fr !important; } }
+
+  /* 1 - galvanic coating: circuit board */
+  .galv { background: #0c3f35; color: #e9fbf4; }
+  .galv .proj-grid { grid-template-columns: .95fr 1.05fr; }
+  .galv h3 { color: #fff; font-weight: 600; }
+  .galv .meta { color: #8fd1bd; }
+  .galv dt, .galv h4 { color: #e0b85a; }
+  .galv .chips li { border: 2px solid #d9a441; border-radius: 999px; padding: 3px 15px; color: #f6e3b4; }
+  .galv .result { display: flex; gap: 22px; align-items: center; margin-top: 30px; padding: 18px 24px; background: #082e27; border-left: 6px solid #d9a441; }
+  .galv .big { font: 700 76px/.9 var(--display); color: #d9a441; }
+  .galv .result p { font-size: 17px; line-height: 1.55; }
+
+  /* 2 - humanoid robot: heads-up display */
+  .robo { background: #070d1c; color: #dce7fa; border-block: 1px solid #1c2a4a; }
+  .robo .proj-grid { grid-template-columns: 1.1fr .9fr; }
+  .robo h3 { color: #fff; }
+  .robo .meta { color: #8fa6cf; }
+  .robo dt, .robo h4 { color: #35d0ff; }
+  .robo .chips li { background: rgba(53,208,255,.13); color: #c8f1ff; padding: 4px 14px; clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
+  .robo .status { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(53,208,255,.4); }
+  .robo .status ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; list-style: none; margin: 10px 0 0; padding: 0; }
+  .robo .status li { font-size: 17px; line-height: 1.5; }
+  .robo .status b { display: block; color: #35d0ff; font-size: 15px; margin-bottom: 2px; }
+  .robo .status .grade { font: 700 44px/1 var(--display); color: #fff; }
+  @media (max-width: 860px) { .robo .status ul { grid-template-columns: 1fr 1fr; } }
+
+  /* 3 - battery strategy: report on pale sky */
+  .bess { background: #e4f0f6; color: var(--ink); }
+  .bess .meta { color: #3b5a73; }
+  .bess h3 { max-width: 15em; }
+  .bess .art { background: #fff; border: 2px solid var(--ink); padding: 22px 28px 10px; margin-bottom: 44px; }
+  .bess .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .bess .cols3 > div { border-top: 5px solid #e8a400; padding-top: 14px; }
+  .bess .cols3 p { font-size: 17px; line-height: 1.6; }
+  .bess .note { margin-top: 10px; font-size: 14.5px; color: #3b5a73; }
+  .bess .chips li { background: #fff; border-bottom: 3px solid #e8a400; padding: 4px 12px; }
+  .bess .skills-label { margin-top: 34px; }
+  @media (max-width: 860px) { .bess .cols3 { grid-template-columns: 1fr; gap: 28px; } .bess .art { padding: 14px 12px 4px; } }
+
+  /* 4 - test boxes: factory floor */
+  .mach { background: #eceff2; color: #1d232b; position: relative; padding-top: 92px; }
+  .mach::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; background: repeating-linear-gradient(135deg, #f2b600 0 14px, #1d232b 14px 28px); }
+  .mach .meta { color: #4a5563; }
+  .mach .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 56px; list-style: none; margin: 0 0 40px; padding: 0; }
+  .mach .stats b { display: block; font: 700 clamp(54px, 8vw, 92px)/.9 var(--display); color: #e07b00; }
+  .mach .stats span { font-size: 16px; font-weight: 600; }
+  .mach .art { margin: 0 0 44px; border-block: 3px solid #1d232b; background: #fff; padding: 10px 0; }
+  .mach .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .mach .result { margin-top: 36px; padding: 22px 28px; background: #1d232b; color: #fff; border-left: 10px solid #f28c00; }
+  .mach .result h4 { color: #f2b600; }
+  .mach .result p { font-size: 18px; line-height: 1.55; }
+  .mach .chips li { background: #1d232b; color: #fff; padding: 4px 13px; }
+  .mach .skills-label { margin-top: 34px; }
+  @media (max-width: 860px) { .mach .two { grid-template-columns: 1fr; gap: 0; } .mach .stats { gap: 12px 28px; } }
+
+  /* ---------- video ---------- */
+  .video { max-width: 860px; }
+  .video-frame { aspect-ratio: 16/9; background: var(--ink); border: 2px solid var(--ink); position: relative; display: grid; place-items: center; color: #fff; text-align: center; overflow: hidden; }
+  .video-frame video, .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-frame .ph { padding: 24px; }
+  .video-frame .ph b { display: block; font: 700 clamp(24px, 4vw, 34px)/1.1 var(--display); margin-bottom: 8px; }
+  .video-frame .ph span { color: #c9d6e8; font-size: 16px; }
+  .video-link { margin: 14px 0 0; font-size: 15px; }
+  .video-points { margin: 22px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 24px; }
+  .video-points li { border-top: 2px solid var(--ink); padding-top: 8px; font-size: 15.5px; line-height: 1.45; }
+
+  /* ---------- contact ---------- */
+  .contact-list { list-style: none; margin: 0; padding: 0; max-width: 560px; border-top: 2px solid var(--ink); }
+  .contact-list li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; font-size: 18px; }
+  .contact-list b { font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+
+  footer { background: var(--ink); color: #c9d6e8; padding: 32px 0; font-size: 15px; border-top: 3px solid var(--red); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer p { margin: 0; }
+
+  @media print {
+    .nav, .btns, .skip { display: none; }
+    .hero { background: none; color: #000; }
+    .hero::before { display: none; }
+    section { padding: 24px 0; }
+    .project { break-inside: avoid; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Simeon Balfanz</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#showcase">Projects</a></li>
+        <li><a href="#video">Pitch video</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ========== HERO ========== -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span>Simeon</span><span class="last">Balfanz</span></h1>
+      <p class="role">Mechatronics technician and Bachelor's student</p>
+      <p class="lede">I build machines, circuit boards and control software, and I want to take that hands-on experience into research and development.</p>
+      <div class="btns">
+        <a class="btn primary" href="#showcase">See my projects</a>
+        <a class="btn" href="#resume">Read my resume</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <span class="dim" aria-hidden="true"></span>
+      <img src="img/portrait.jpg" width="800" height="1200" alt="Portrait of Simeon Balfanz in a dark blue shirt in front of a grey concrete wall">
+    </div>
+  </div>
+</div>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About me</h2></div>
+    <div class="about">
+      <ul class="facts">
+        <li><b>Studying</b>B.Sc. Mechatronics, FH Vorarlberg (Austria)</li>
+        <li><b>Exchange</b>SeoulTech, since September 2026</li>
+        <li><b>Languages</b>German (native), English (B2)</li>
+        <li><b>Interests</b>Battery technology, modelling and simulation, energy systems</li>
+      </ul>
+      <div class="text">
+        <p>I am Simeon Balfanz, a mechatronics technician and Bachelor's student at the University of Applied Sciences Vorarlberg in Austria, currently studying as an exchange student at SeoulTech. After a three-year apprenticeship and two years building special-purpose machinery at STIHL, I combine hands-on engineering experience with academic knowledge. I am especially interested in battery technology, modelling and simulation, and innovative energy systems. My goal is to work in a research and development environment. My strengths are a hands-on approach, analytical thinking, and independent, structured work. I enjoy turning technical problems into working solutions, from the first circuit board to the finished system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RESUME ========== -->
+<section id="resume">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Resume</h2>
+      <div>
+        <p>Education, work experience, skills and credentials at a glance.</p>
+        <p class="dl-wrap"><a class="btn primary" href="Simeon_Balfanz_Resume.pdf" download>Download resume (PDF, 1 page)</a></p>
+      </div>
+    </div>
+
+    <div class="cv-grid">
+      <div class="cv cv-col">
+        <h3>Education</h3>
+        <div class="entry">
+          <h4>Exchange semester</h4>
+          <p class="where">Seoul National University of Science and Technology, Seoul, South Korea</p>
+          <p class="when">09/2026 – present</p>
+        </div>
+        <div class="entry">
+          <h4>Bachelor of Science in Mechatronics</h4>
+          <p class="where">FH Vorarlberg (University of Applied Sciences), Dornbirn, Austria</p>
+          <p class="when">09/2024 – present · currently in the 5th semester</p>
+        </div>
+        <div class="entry">
+          <h4>Vocational training as a mechatronics technician</h4>
+          <p class="where">Andreas Stihl AG &amp; Co. KG, Waiblingen, Germany</p>
+          <p class="when">09/2019 – 07/2022</p>
+        </div>
+
+        <h3>Work experience</h3>
+        <div class="entry">
+          <h4>Working student, battery energy storage systems (BESS)</h4>
+          <p class="where">Illwerke vkw AG, Bregenz, Austria</p>
+          <p class="when">03/2026 – 08/2026</p>
+          <ul>
+            <li>Built a battery model in Python and solved an optimisation problem for a battery storage portfolio in a hydropower fleet.</li>
+            <li>Evaluated business cases with the company's profitability tool.</li>
+            <li>Co-authored a strategy paper in LaTeX on the use of large-scale battery storage in the company.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <h4>Mechatronics technician, special-purpose machinery</h4>
+          <p class="where">Andreas Stihl AG &amp; Co. KG, Waiblingen, Germany</p>
+          <p class="when">07/2022 – 09/2024</p>
+          <ul>
+            <li>Assembled and commissioned test equipment for series production: 4 test boxes with conveyor systems, forming 2 production lines.</li>
+            <li>Carried out and supervised electrical, pneumatic and mechanical assembly; commissioned the lines abroad in Austria.</li>
+            <li>Maintained and serviced technical systems.</li>
+          </ul>
+        </div>
+
+        <h3>Projects</h3>
+        <div class="entry">
+          <h4>Galvanic coating system for aluminium</h4>
+          <p class="where">FH Vorarlberg · project grade 1.0</p>
+        </div>
+        <div class="entry">
+          <h4>Teleoperation of a humanoid robot (Unitree G1 EDU)</h4>
+          <p class="where">Beiser GmbH &amp; Co KG, Götzis, Austria · final grade 2.0</p>
+        </div>
+        <p style="margin:18px 0 0"><a href="#showcase">Details in the project showcase</a></p>
+      </div>
+
+      <div class="cv cv-col">
+        <h3>Technical skills</h3>
+        <div class="skill-group">
+          <h4>Programming and tools</h4>
+          <ul class="tags"><li>Python</li><li>MATLAB</li><li>CAD</li><li>KiCad</li><li>LaTeX</li><li>ROS 2</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Engineering</h4>
+          <ul class="tags"><li>Measurement technology</li><li>Electro-pneumatics</li><li>Commissioning</li><li>PCB design</li><li>HMI design (Nextion)</li><li>SLAM and lidar</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Energy</h4>
+          <ul class="tags"><li>Battery storage systems</li><li>Power grids</li><li>Hydropower plants</li><li>Optimisation</li></ul>
+        </div>
+
+        <h3>Soft skills</h3>
+        <ul class="plain">
+          <li>Analytical thinking and problem solving</li>
+          <li>Hands-on approach</li>
+          <li>Independent and structured working</li>
+          <li>Teamwork and collaboration</li>
+          <li>Adaptability</li>
+        </ul>
+
+        <h3>Languages</h3>
+        <ul class="plain">
+          <li>German: native</li>
+          <li>English: B2</li>
+        </ul>
+
+        <h3>Certificates</h3>
+        <ul class="plain">
+          <li>Vocational qualification as a mechatronics technician</li>
+          <li>Employer references from STIHL and Illwerke vkw, available on request</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SHOWCASE ========== -->
+<section id="showcase">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>Four projects from my studies and my work in industry. Each one lists the goal, what I did myself, the skills I used and the result.</p>
+    </div>
+  </div>
+
+  <!-- 1: galvanic coating -->
+  <article class="proj galv" aria-labelledby="t-galv">
+    <div class="wrap proj-grid">
+      <div class="art">
+        <svg viewBox="0 0 480 390" role="img" aria-label="Schematic: a Raspberry Pi controls a custom circuit board, which switches the coating bath and drives the Nextion display">
+          <rect width="480" height="390" rx="6" fill="#0a3329" stroke="#1d6b58" stroke-width="2"/>
+          <g fill="none" stroke="#d9a441" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M190 62 H220 L232 74 H262"/><path d="M190 82 H214 L226 94 H262"/><path d="M190 102 H208 L220 114 H262"/><path d="M190 122 H202 L214 134 H262"/>
+            <path d="M356 168 V196 H110 V238"/><path d="M410 168 V238"/>
+          </g>
+          <g fill="#0a3329" stroke="#d9a441" stroke-width="3">
+            <circle cx="190" cy="62" r="4.5"/><circle cx="190" cy="82" r="4.5"/><circle cx="190" cy="102" r="4.5"/><circle cx="190" cy="122" r="4.5"/>
+            <circle cx="262" cy="74" r="4.5"/><circle cx="262" cy="94" r="4.5"/><circle cx="262" cy="114" r="4.5"/><circle cx="262" cy="134" r="4.5"/>
+          </g>
+          <rect x="30" y="34" width="160" height="110" rx="6" fill="#145a49" stroke="#8fd1bd" stroke-width="2"/>
+          <rect x="44" y="48" width="40" height="40" rx="3" fill="#0a3329" stroke="#8fd1bd"/>
+          <rect x="92" y="48" width="34" height="22" rx="2" fill="#0a3329" stroke="#8fd1bd"/><rect x="132" y="48" width="44" height="22" rx="2" fill="#0a3329" stroke="#8fd1bd"/>
+          <text x="44" y="116" fill="#e9fbf4" font-size="15" font-weight="700">Raspberry Pi</text><text x="44" y="134" fill="#8fd1bd" font-size="12.5">sequence in Python</text>
+          <rect x="262" y="34" width="194" height="134" rx="6" fill="#145a49" stroke="#d9a441" stroke-width="2"/>
+          <rect x="280" y="50" width="30" height="30" rx="2" fill="#0a3329" stroke="#d9a441"/><rect x="320" y="50" width="30" height="30" rx="2" fill="#0a3329" stroke="#d9a441"/>
+          <circle cx="400" cy="65" r="14" fill="none" stroke="#d9a441" stroke-width="2"/>
+          <text x="280" y="124" fill="#e9fbf4" font-size="15" font-weight="700">Custom PCB</text><text x="280" y="144" fill="#8fd1bd" font-size="12.5">designed in KiCad</text>
+          <rect x="30" y="238" width="160" height="124" rx="4" fill="none" stroke="#e9fbf4" stroke-width="3"/>
+          <path d="M33 292 q14 -8 28 0 t28 0 t28 0 t28 0 t14 0 V359 H33 Z" fill="#2f9d86" opacity=".55"/>
+          <path d="M110 238 V286" stroke="#e9fbf4" stroke-width="3"/><rect x="92" y="280" width="36" height="24" fill="#c9d3da" stroke="#e9fbf4"/>
+          <text x="40" y="354" fill="#e9fbf4" font-size="14" font-weight="700">Coating bath</text>
+          <rect x="262" y="238" width="194" height="124" rx="8" fill="#082219" stroke="#e9fbf4" stroke-width="3"/>
+          <rect x="274" y="250" width="170" height="78" rx="3" fill="#10392f"/>
+          <rect x="286" y="262" width="70" height="10" fill="#d9a441"/><rect x="286" y="280" width="110" height="8" fill="#8fd1bd" opacity=".7"/><rect x="286" y="296" width="52" height="8" fill="#8fd1bd" opacity=".7"/>
+          <rect x="372" y="294" width="60" height="22" rx="3" fill="#d9a441"/>
+          <text x="274" y="350" fill="#e9fbf4" font-size="14" font-weight="700">Nextion display</text>
+        </svg>
+      </div>
+      <div class="body">
+        <p class="meta">FH Vorarlberg · university project</p>
+        <h3 id="t-galv">Galvanic coating system</h3>
+        <dl>
+          <div><dt>Goal</dt><dd>Make an existing, self-built galvanic coating system for aluminium more reliable and faster.</dd></div>
+          <div><dt>My contribution</dt><dd>I wrote the sequence control in Python on a Raspberry Pi, designed and assembled the circuit board, and completely redesigned the operator display with a Nextion HMI.</dd></div>
+        </dl>
+        <h4>Key skills</h4>
+        <ul class="chips"><li>Python</li><li>KiCad</li><li>PCB assembly</li><li>Nextion HMI design</li><li>Commissioning</li></ul>
+        <div class="result">
+          <div class="big" aria-hidden="true">1.0</div>
+          <div><h4>Result</h4><p>A working system that gives repeatable test results. Project grade 1.0, the best grade on the Austrian scale.</p></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2: humanoid robot -->
+  <article class="proj robo" aria-labelledby="t-robo">
+    <div class="wrap proj-grid">
+      <div class="body">
+        <p class="meta">Beiser GmbH &amp; Co KG, Götzis, Austria · university project with industry partner</p>
+        <h3 id="t-robo">Teleoperation of a humanoid robot</h3>
+        <dl>
+          <div><dt>Goal</dt><dd>Control a Unitree G1 EDU humanoid robot remotely with a Meta Quest 3S headset.</dd></div>
+          <div><dt>My contribution</dt><dd>I programmed the ROS 2 interface and ran the tests.</dd></div>
+        </dl>
+        <h4>Key skills</h4>
+        <ul class="chips"><li>Python</li><li>ROS 2</li><li>SLAM mapping</li><li>Lidar</li></ul>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 380 470" role="img" aria-label="Outline of a humanoid robot with lidar arcs, connected by a dashed signal line to a VR headset">
+          <g fill="none" stroke="#35d0ff" stroke-width="2">
+            <path d="M18 18 H48 M18 18 V48"/><path d="M362 18 H332 M362 18 V48"/><path d="M18 452 H48 M18 452 V422"/><path d="M362 452 H332 M362 452 V422"/>
+          </g>
+          <g fill="none" stroke="#35d0ff" stroke-linecap="round">
+            <path d="M150 52 A40 20 0 0 1 230 52" stroke-width="2" opacity=".95"/><path d="M130 46 A60 30 0 0 1 250 46" stroke-width="2" opacity=".6"/><path d="M110 40 A80 38 0 0 1 270 40" stroke-width="2" opacity=".3"/>
+          </g>
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g stroke="#35d0ff" stroke-width="16"><path d="M150 138 L118 204 L128 268"/><path d="M230 138 L262 204 L252 268"/><path d="M168 244 L164 330 L160 408"/><path d="M212 244 L216 330 L220 408"/></g>
+            <g stroke="#070d1c" stroke-width="10"><path d="M150 138 L118 204 L128 268"/><path d="M230 138 L262 204 L252 268"/><path d="M168 244 L164 330 L160 408"/><path d="M212 244 L216 330 L220 408"/></g>
+          </g>
+          <rect x="146" y="62" width="88" height="62" rx="22" fill="#070d1c" stroke="#35d0ff" stroke-width="2.5"/>
+          <rect x="160" y="82" width="60" height="18" rx="9" fill="#35d0ff" opacity=".85"/>
+          <rect x="176" y="124" width="28" height="16" fill="#070d1c" stroke="#35d0ff" stroke-width="2.5"/>
+          <rect x="132" y="138" width="116" height="118" rx="22" fill="#070d1c" stroke="#35d0ff" stroke-width="2.5"/>
+          <circle cx="190" cy="196" r="14" fill="none" stroke="#35d0ff" stroke-width="2.5"/><circle cx="190" cy="196" r="5" fill="#35d0ff"/>
+          <g fill="#070d1c" stroke="#35d0ff" stroke-width="2.5"><circle cx="132" cy="150" r="9"/><circle cx="248" cy="150" r="9"/><circle cx="118" cy="204" r="8"/><circle cx="262" cy="204" r="8"/><circle cx="164" cy="330" r="8"/><circle cx="216" cy="330" r="8"/></g>
+          <path d="M146 412 H182 M200 412 H236" stroke="#35d0ff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M68 410 C56 340 84 276 130 240" fill="none" stroke="#35d0ff" stroke-width="2" stroke-dasharray="6 6"/>
+          <rect x="22" y="412" width="92" height="40" rx="14" fill="#0f1a33" stroke="#35d0ff" stroke-width="2.5"/>
+          <circle cx="52" cy="432" r="9" fill="none" stroke="#35d0ff" stroke-width="2"/><circle cx="84" cy="432" r="9" fill="none" stroke="#35d0ff" stroke-width="2"/>
+          <text x="22" y="470" fill="#8fa6cf" font-size="13">Quest 3S</text>
+          <text x="22" y="330" fill="#8fa6cf" font-size="13">ROS 2</text>
+          <text x="262" y="104" fill="#8fa6cf" font-size="13">lidar</text>
+        </svg>
+      </div>
+    </div>
+    <div class="wrap status">
+      <h4>Result</h4>
+      <ul>
+        <li><b>Works</b>Remote control with limited movements</li>
+        <li><b>Not yet</b>The full range of motion</li>
+        <li><b>Delivered</b>Use-case scenarios for the company</li>
+        <li><b>Final grade</b><span class="grade">2.0</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 3: battery strategy -->
+  <article class="proj bess" aria-labelledby="t-bess">
+    <div class="wrap">
+      <p class="meta">Illwerke vkw AG, Bregenz, Austria · working student, 03/2026 – 08/2026</p>
+      <h3 id="t-bess">Battery storage strategy for a hydropower fleet</h3>
+      <div class="art">
+        <svg viewBox="0 0 900 230" role="img" aria-label="Schematic: hydropower plants and a battery storage system both feed the power grid">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8a400"/></marker></defs>
+          <g stroke="#0e2240" stroke-width="3" stroke-linejoin="round">
+            <path d="M20 70 q20 -10 40 0 t40 0 M20 92 q20 -10 40 0 t40 0 M20 114 q20 -10 40 0 t40 0" fill="none" stroke="#3b8fb8"/>
+            <polygon points="110,36 210,36 236,160 90,160" fill="#cfe3ee"/>
+            <circle cx="163" cy="118" r="22" fill="#fff"/><path d="M163 96 V140 M141 118 H185 M147 102 L179 134 M179 102 L147 134" stroke-width="2" fill="none"/>
+          </g>
+          <g stroke="#0e2240" stroke-width="3" stroke-linejoin="round">
+            <rect x="350" y="58" width="190" height="104" rx="12" fill="#fff"/><rect x="540" y="92" width="16" height="36" rx="3" fill="#0e2240"/>
+            <rect x="366" y="74" width="34" height="72" rx="4" fill="#e8a400" stroke="none"/><rect x="408" y="74" width="34" height="72" rx="4" fill="#e8a400" stroke="none"/><rect x="450" y="74" width="34" height="72" rx="4" fill="#e8a400" stroke="none"/><rect x="492" y="74" width="34" height="72" rx="4" fill="none" stroke-dasharray="5 4"/>
+          </g>
+          <g stroke="#0e2240" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M770 30 L734 165 M770 30 L806 165"/><path d="M742 72 H798 M748 108 H792"/><path d="M742 72 L792 108 M798 72 L748 108"/><path d="M706 52 H834 M722 52 L742 72 M818 52 L798 72"/>
+            <path d="M706 52 Q690 62 676 90 M834 52 Q850 62 864 90" stroke-width="2"/>
+          </g>
+          <g stroke="#e8a400" stroke-width="5" fill="none" stroke-dasharray="10 8" marker-end="url(#ah)"><path d="M250 110 H336"/><path d="M570 110 H680"/></g>
+          <g fill="#0e2240" font-size="16" font-weight="700" text-anchor="middle"><text x="160" y="196">Hydropower plants</text><text x="445" y="196">Battery storage</text><text x="770" y="196">Power grid</text></g>
+          <text x="450" y="222" fill="#3b5a73" font-size="13" text-anchor="middle">Schematic, not to scale</text>
+        </svg>
+      </div>
+      <div class="cols3">
+        <div><h4>Goal</h4><p>Develop a strategy for building a portfolio of battery storage systems within the existing hydropower fleet, to raise overall efficiency.</p></div>
+        <div><h4>My contribution</h4><p>I built the battery model in Python, used the company's profitability tool, and set up and solved the optimisation problem in Python. Together with the team, I wrote the strategy paper.</p></div>
+        <div><h4>Result</h4><p>A strategy paper in LaTeX that the company can use for its decisions on battery storage, and a positive employer reference.</p><p class="note">The paper is internal and not published here.</p></div>
+      </div>
+      <h4 class="skills-label">Key skills</h4>
+      <ul class="chips"><li>Power grids</li><li>Power plants</li><li>Large-scale battery storage</li><li>Python</li><li>LaTeX</li></ul>
+    </div>
+  </article>
+
+  <!-- 4: test boxes -->
+  <article class="proj mach" aria-labelledby="t-mach">
+    <div class="wrap">
+      <p class="meta">STIHL, Waiblingen, Germany · mechatronics technician, 2022 – 2024</p>
+      <h3 id="t-mach">Test boxes for battery lawn mowers</h3>
+      <ul class="stats">
+        <li><b>4</b><span>test boxes with conveyors</span></li>
+        <li><b>2</b><span>production lines</span></li>
+        <li><b>2</b><span>years on the job</span></li>
+      </ul>
+      <div class="art">
+        <svg viewBox="0 0 900 250" role="img" aria-label="Two production lines, each with a conveyor belt and two test boxes, with lawn mowers on the belt">
+          <defs>
+            <g id="mower"><rect x="0" y="0" width="46" height="18" rx="6" fill="#1d232b"/><path d="M46 6 L62 -12" stroke="#1d232b" stroke-width="3" fill="none"/><circle cx="9" cy="20" r="6" fill="#e07b00"/><circle cx="37" cy="20" r="6" fill="#e07b00"/></g>
+            <g id="tbox"><rect x="0" y="-70" width="130" height="86" rx="4" fill="#cdd5dc" stroke="#1d232b" stroke-width="3"/><rect x="14" y="-56" width="102" height="40" fill="#fff" stroke="#1d232b" stroke-width="2"/><path d="M14 -56 L116 -16 M14 -16 L116 -56" stroke="#9aa6b2" stroke-width="1.5"/><rect x="14" y="-8" width="40" height="8" fill="#f28c00"/><circle cx="104" cy="-4" r="5" fill="#1d232b"/></g>
+          </defs>
+          <g>
+            <rect x="10" y="98" width="880" height="14" rx="7" fill="#1d232b"/><g fill="#9aa6b2"><circle cx="40" cy="105" r="3"/><circle cx="100" cy="105" r="3"/><circle cx="160" cy="105" r="3"/><circle cx="220" cy="105" r="3"/><circle cx="280" cy="105" r="3"/><circle cx="340" cy="105" r="3"/><circle cx="400" cy="105" r="3"/><circle cx="460" cy="105" r="3"/><circle cx="520" cy="105" r="3"/><circle cx="580" cy="105" r="3"/><circle cx="640" cy="105" r="3"/><circle cx="700" cy="105" r="3"/><circle cx="760" cy="105" r="3"/><circle cx="820" cy="105" r="3"/><circle cx="870" cy="105" r="3"/></g>
+            <use href="#mower" x="40" y="72"/><use href="#tbox" x="190" y="88"/><use href="#mower" x="390" y="72"/><use href="#tbox" x="500" y="88"/><use href="#mower" x="720" y="72"/>
+            <text x="12" y="30" fill="#1d232b" font-size="15" font-weight="700">Line 1</text>
+          </g>
+          <g transform="translate(0,125)">
+            <rect x="10" y="98" width="880" height="14" rx="7" fill="#1d232b"/><g fill="#9aa6b2"><circle cx="40" cy="105" r="3"/><circle cx="100" cy="105" r="3"/><circle cx="160" cy="105" r="3"/><circle cx="220" cy="105" r="3"/><circle cx="280" cy="105" r="3"/><circle cx="340" cy="105" r="3"/><circle cx="400" cy="105" r="3"/><circle cx="460" cy="105" r="3"/><circle cx="520" cy="105" r="3"/><circle cx="580" cy="105" r="3"/><circle cx="640" cy="105" r="3"/><circle cx="700" cy="105" r="3"/><circle cx="760" cy="105" r="3"/><circle cx="820" cy="105" r="3"/><circle cx="870" cy="105" r="3"/></g>
+            <use href="#mower" x="90" y="72"/><use href="#tbox" x="230" y="88"/><use href="#mower" x="440" y="72"/><use href="#tbox" x="540" y="88"/><use href="#mower" x="760" y="72"/>
+            <text x="12" y="30" fill="#1d232b" font-size="15" font-weight="700">Line 2</text>
+          </g>
+        </svg>
+      </div>
+      <dl class="two">
+        <div><dt>Goal</dt><dd>Build and commission test boxes with conveyor systems for battery lawn mowers in series production.</dd></div>
+        <div><dt>My contribution</dt><dd>Over two years I carried out and supervised the electrical, pneumatic and mechanical assembly of the machines, and commissioned them abroad in Austria.</dd></div>
+      </dl>
+      <div class="result"><h4>Result</h4><p>Four test boxes with conveyor systems, delivered as 2 production lines with 2 working test boxes each.</p></div>
+      <h4 class="skills-label">Key skills</h4>
+      <ul class="chips"><li>Electro-pneumatics</li><li>Mechanical assembly</li><li>Commissioning</li><li>Troubleshooting</li></ul>
+    </div>
+  </article>
+</section>
+
+<!-- ========== VIDEO ========== -->
+<section id="video">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pitch video</h2>
+      <p>A short introduction for employers: who I am, what I can do and where I want to go.</p>
+    </div>
+    <div class="video">
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/ythom50Iy7A" title="Pitch video by Simeon Balfanz" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="video-link"><a href="https://youtu.be/ythom50Iy7A" rel="noopener noreferrer nofollow" target="_blank">Video does not play? Watch it on YouTube</a></p>
+      <ul class="video-points">
+        <li>Who I am and what I study</li>
+        <li>My strengths</li>
+        <li>The project I am most proud of</li>
+        <li>My career goal and why a company should talk to me</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Contact</h2>
+      <p>I am happy to answer questions about my projects or my resume.</p>
+    </div>
+    <ul class="contact-list">
+      <li><b>Email</b><span id="email-slot">Email address to be added</span></li>
+      <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/simeon-balfanz" rel="noopener noreferrer nofollow" target="_blank">linkedin.com/in/simeon-balfanz</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Simeon Balfanz · Digital portfolio</p>
+    <p>Career Planning &amp; Professional Writing, SeoulTech · Fall 2026</p>
+  </div>
+</footer>
+
+<script>
+  /* Email is assembled in the browser so bots reading the raw HTML cannot harvest it.
+     Fill in the two parts below, e.g. EMAIL_USER = "jane.doe", EMAIL_DOMAIN = "example.com" */
+  (function () {
+    var EMAIL_USER = "Simeon.Balfanz";
+    var EMAIL_DOMAIN = "gmx.de";
+    if (!EMAIL_USER || !EMAIL_DOMAIN) return;
+    var addr = EMAIL_USER + "@" + EMAIL_DOMAIN;
+    var a = document.createElement("a");
+    a.href = "mailto:" + addr;
+    a.textContent = addr;
+    var slot = document.getElementById("email-slot");
+    slot.textContent = "";
+    slot.appendChild(a);
+  })();
+</script>
+</body>
+</html>
